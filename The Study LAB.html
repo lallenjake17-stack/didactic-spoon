@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Study Lab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #1a2f7a;
+      --gold: #f5c518;
+      --cream: #f5f4ef;
+      --black: #1a1a1a;
+      --white: #ffffff;
+      --gray: #6b7280;
+      --light-gray: #f0f0ec;
+      --navy-light: #2a3f9a;
+    }
+ 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+ 
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      box-shadow: 0 2px 16px rgba(26,47,122,.08);
+    }
+ 
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 38px; height: 38px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-text {
+      font-size: 1rem; font-weight: 800;
+      color: var(--navy); letter-spacing: .5px;
+    }
+ 
+    .nav-links {
+      display: flex; gap: 32px; list-style: none; align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none; font-size: .88rem; font-weight: 500;
+      color: var(--black); transition: color .2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 2px; background: var(--gold); transform: scaleX(0);
+      transition: transform .2s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+ 
+    .nav-links .dropdown { position: relative; }
+    .dropdown-menu {
+      display: none; position: absolute; top: 110%; left: 0;
+      background: var(--white); border-radius: 10px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.12);
+      min-width: 160px; padding: 8px 0; z-index: 1000;
+    }
+    .dropdown:hover .dropdown-menu { display: block; }
+    .dropdown-menu a {
+      display: block; padding: 10px 18px;
+      font-size: .84rem; color: var(--black);
+    }
+    .dropdown-menu a:hover { background: var(--cream); color: var(--navy); }
+    .dropdown-menu a::after { display: none; }
+ 
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--navy); border-radius: 2px; transition: .3s;
+    }
+ 
+    /* ── PAGE SECTIONS ── */
+    .page { display: none; }
+    .page.active { display: block; }
+ 
+    /* ── HERO ── */
+    #home { padding-top: 70px; }
+ 
+    .hero {
+      min-height: calc(100vh - 70px);
+      display: flex; align-items: center;
+      padding: 80px 10% 60px;
+      position: relative; overflow: hidden;
+      background: var(--cream);
+    }
+    .hero-bg-circle {
+      position: absolute; border-radius: 50%; opacity: .12;
+    }
+    .hero-bg-circle.c1 {
+      width: 500px; height: 500px; background: var(--navy);
+      bottom: -160px; left: -120px;
+    }
+    .hero-bg-circle.c2 {
+      width: 300px; height: 300px; background: var(--gold);
+      top: 30px; right: -60px;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 560px; }
+    .hero-tag {
+      display: inline-block; background: var(--gold);
+      color: var(--navy); font-size: .75rem; font-weight: 700;
+      padding: 4px 14px; border-radius: 20px;
+      margin-bottom: 20px; letter-spacing: .5px; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800;
+      color: var(--navy); line-height: 1.15; margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      font-size: 1.05rem; color: var(--gray); line-height: 1.7;
+      margin-bottom: 36px; max-width: 460px;
+    }
+    .btn-primary {
+      background: var(--navy); color: var(--white);
+      padding: 14px 32px; border-radius: 8px;
+      font-size: .95rem; font-weight: 600; border: none;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--navy-light); transform: translateY(-2px); }
+    .btn-secondary {
+      background: var(--gold); color: var(--navy);
+      padding: 14px 32px; border-radius: 8px;
+      font-size: .95rem; font-weight: 600; border: none;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-secondary:hover { opacity: .85; transform: translateY(-2px); }
+ 
+    .hero-visual {
+      position: absolute; right: 8%; top: 50%;
+      transform: translateY(-50%); z-index: 1;
+    }
+    .hero-card {
+      background: var(--white); border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(26,47,122,.14);
+      padding: 28px 32px; width: 320px;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .hero-card-tag {
+      font-size: .72rem; font-weight: 700; color: var(--navy);
+      text-transform: uppercase; letter-spacing: .5px; margin-bottom: 12px;
+    }
+    .hero-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+    .progress-row { margin-bottom: 10px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: .78rem; color: var(--gray); margin-bottom: 4px; }
+    .progress-bar { height: 6px; background: var(--light-gray); border-radius: 4px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 4px; background: var(--navy); }
+    .progress-fill.gold { background: var(--gold); }
+    .hero-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--gold); border-radius: 14px;
+      padding: 12px 18px; box-shadow: 0 6px 20px rgba(245,197,24,.35);
+    }
+    .hero-badge span { font-size: .82rem; font-weight: 700; color: var(--navy); }
+ 
+    /* ── FEATURED SECTION ── */
+    .featured {
+      padding: 80px 8%;
+      background: var(--white);
+    }
+    .section-label {
+      font-size: .78rem; font-weight: 700; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800;
+      color: var(--navy); margin-bottom: 10px;
+    }
+    .section-sub { font-size: .95rem; color: var(--gray); margin-bottom: 48px; max-width: 540px; }
+ 
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--cream); border-radius: 16px;
+      padding: 28px 24px; transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(26,47,122,.1); }
+    .card-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px; font-size: 1.4rem;
+    }
+    .card-icon.navy { background: var(--navy); }
+    .card-icon.gold { background: var(--gold); }
+    .card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .card p { font-size: .85rem; color: var(--gray); line-height: 1.6; margin-bottom: 14px; }
+    .card-link {
+      font-size: .82rem; font-weight: 600; color: var(--navy);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+      transition: gap .2s;
+    }
+    .card-link:hover { gap: 10px; }
+ 
+    /* ── ABOUT ── */
+    #about { padding-top: 70px; }
+    .about-hero {
+      background: var(--navy); color: var(--white);
+      padding: 80px 10%; position: relative; overflow: hidden;
+    }
+    .about-hero::before {
+      content: ''; position: absolute; top: -100px; right: -80px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: rgba(245,197,24,.12);
+    }
+    .about-hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; }
+    .about-hero h1 span { color: var(--gold); }
+    .about-hero p { font-size: 1rem; opacity: .85; max-width: 580px; line-height: 1.7; }
+ 
+    .about-body { padding: 80px 8%; background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 80px; }
+    .about-grid.reverse { direction: rtl; }
+    .about-grid.reverse > * { direction: ltr; }
+    .about-img-placeholder {
+      border-radius: 20px; overflow: hidden; aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; color: rgba(255,255,255,.3);
+    }
+    .about-text h2 { font-size: 1.8rem; font-weight: 800; color: var(--navy); margin-bottom: 16px; }
+    .about-text p { font-size: .95rem; color: var(--gray); line-height: 1.8; margin-bottom: 12px; }
+ 
+    .team-section { padding: 80px 8%; background: var(--cream); }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; margin-top: 48px; }
+    .team-card {
+      background: var(--white); border-radius: 16px;
+      padding: 32px 20px; text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,.06); transition: transform .2s;
+    }
+    .team-card:hover { transform: translateY(-4px); }
+    .team-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: var(--navy); margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: var(--white); font-weight: 800;
+    }
+    .team-card h4 { font-size: .95rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .team-card span { font-size: .8rem; color: var(--gold); font-weight: 600; }
+ 
+    .motto-section {
+      background: var(--navy); color: var(--white);
+      padding: 70px 8%; text-align: center;
+    }
+    .motto-section h2 { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
+    .motto-section p { font-size: 1rem; opacity: .8; max-width: 500px; margin: 0 auto; line-height: 1.7; }
+    .motto-quote {
+      font-size: 1.4rem; font-style: italic; color: var(--gold);
+      margin: 24px 0 8px; font-weight: 600;
+    }
+ 
+    /* ── RESOURCES ── */
+    #resources { padding-top: 70px; }
+    .resources-hero {
+      background: linear-gradient(135deg, var(--navy), #0f1d5c);
+      padding: 80px 10%; color: var(--white); position: relative; overflow: hidden;
+    }
+    .resources-hero::after {
+      content: ''; position: absolute; bottom: -60px; right: -60px;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: rgba(245,197,24,.12);
+    }
+    .resources-hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 12px; }
+    .resources-hero h1 span { color: var(--gold); }
+    .resources-hero p { font-size: 1rem; opacity: .85; max-width: 520px; }
+ 
+    .tab-bar {
+      background: var(--white); padding: 0 8%;
+      display: flex; gap: 0; border-bottom: 2px solid var(--light-gray);
+      position: sticky; top: 70px; z-index: 10;
+    }
+    .tab-btn {
+      padding: 18px 28px; font-size: .88rem; font-weight: 600;
+      color: var(--gray); background: none; border: none;
+      cursor: pointer; position: relative; transition: color .2s;
+      border-bottom: 3px solid transparent; margin-bottom: -2px;
+    }
+    .tab-btn.active { color: var(--navy); border-bottom-color: var(--navy); }
+    .tab-btn:hover { color: var(--navy); }
+ 
+    .tab-content { display: none; padding: 60px 8%; }
+    .tab-content.active { display: block; }
+ 
+    .resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 24px; }
+    .resource-card {
+      background: var(--white); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.06);
+      transition: transform .2s, box-shadow .2s; cursor: pointer;
+    }
+    .resource-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.1); }
+    .resource-card-top {
+      background: var(--navy); padding: 24px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .resource-card-top.gold { background: var(--gold); }
+    .resource-type {
+      font-size: .7rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .5px; color: rgba(255,255,255,.7);
+    }
+    .resource-card-top.gold .resource-type { color: rgba(26,47,122,.7); }
+    .resource-icon { font-size: 1.6rem; }
+    .resource-card-body { padding: 20px; }
+    .resource-card-body h4 { font-size: .95rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .resource-card-body p { font-size: .82rem; color: var(--gray); margin-bottom: 16px; line-height: 1.5; }
+    .resource-card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .resource-tag {
+      background: var(--light-gray); color: var(--navy);
+      font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 20px;
+    }
+    .dl-btn {
+      background: var(--navy); color: var(--white);
+      border: none; border-radius: 6px; padding: 7px 14px;
+      font-size: .78rem; font-weight: 600; cursor: pointer;
+      transition: background .2s;
+    }
+    .dl-btn:hover { background: var(--navy-light); }
+ 
+    /* ── STUDY TIPS ── */
+    #study-tips { padding-top: 70px; }
+    .tips-hero {
+      background: var(--gold); padding: 80px 10%;
+    }
+    .tips-hero h1 { font-size: 2.8rem; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+    .tips-hero p { font-size: 1rem; color: rgba(26,47,122,.75); max-width: 520px; }
+ 
+    .tips-body { padding: 70px 8%; }
+    .tips-categories { display: flex; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
+    .cat-btn {
+      padding: 8px 20px; border-radius: 24px; font-size: .84rem; font-weight: 600;
+      border: 2px solid var(--navy); color: var(--navy); background: transparent;
+      cursor: pointer; transition: .2s;
+    }
+    .cat-btn.active, .cat-btn:hover { background: var(--navy); color: var(--white); }
+ 
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 24px; }
+    .tip-card {
+      background: var(--white); border-radius: 16px; padding: 28px 24px;
+      border-left: 4px solid var(--navy); transition: transform .2s;
+    }
+    .tip-card:hover { transform: translateY(-4px); }
+    .tip-number {
+      font-size: .75rem; font-weight: 700; color: var(--gold);
+      text-transform: uppercase; letter-spacing: .5px; margin-bottom: 10px;
+    }
+    .tip-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .tip-card p { font-size: .85rem; color: var(--gray); line-height: 1.65; }
+ 
+    /* ── BLOG ── */
+    #blog { padding-top: 70px; }
+    .blog-hero {
+      background: var(--cream); padding: 80px 10%;
+      border-bottom: 2px solid var(--light-gray);
+    }
+    .blog-hero h1 { font-size: 2.8rem; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+    .blog-hero p { font-size: 1rem; color: var(--gray); max-width: 520px; margin-bottom: 28px; }
+    .blog-search {
+      display: flex; gap: 12px; max-width: 440px;
+    }
+    .blog-search input {
+      flex: 1; padding: 12px 18px; border: 2px solid #ddd;
+      border-radius: 8px; font-family: 'Poppins', sans-serif;
+      font-size: .88rem; outline: none; background: var(--white);
+      transition: border-color .2s;
+    }
+    .blog-search input:focus { border-color: var(--navy); }
+    .blog-search button {
+      background: var(--navy); color: var(--white);
+      border: none; border-radius: 8px; padding: 12px 20px;
+      font-size: .88rem; font-weight: 600; cursor: pointer;
+      transition: background .2s;
+    }
+    .blog-search button:hover { background: var(--navy-light); }
+ 
+    .blog-body { padding: 60px 8%; }
+    .blog-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 48px; }
+    .blog-list { display: flex; flex-direction: column; gap: 28px; }
+    .blog-card {
+      background: var(--white); border-radius: 16px; overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,.06); display: flex;
+      transition: box-shadow .2s;
+    }
+    .blog-card:hover { box-shadow: 0 10px 32px rgba(0,0,0,.1); }
+    .blog-card-img {
+      width: 200px; min-height: 160px; flex-shrink: 0;
+      background: var(--navy); display: flex; align-items: center;
+      justify-content: center; font-size: 2.4rem;
+    }
+    .blog-card-body { padding: 24px 20px; }
+    .blog-meta {
+      display: flex; gap: 10px; align-items: center;
+      font-size: .75rem; color: var(--gray); margin-bottom: 10px;
+    }
+    .blog-tag {
+      background: var(--gold); color: var(--navy);
+      padding: 2px 10px; border-radius: 12px; font-weight: 700;
+    }
+    .blog-card-body h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .blog-card-body p { font-size: .84rem; color: var(--gray); line-height: 1.6; margin-bottom: 14px; }
+    .read-more {
+      font-size: .82rem; font-weight: 600; color: var(--navy);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+      cursor: pointer; background: none; border: none;
+      transition: gap .2s;
+    }
+    .read-more:hover { gap: 10px; }
+ 
+    .blog-sidebar {}
+    .sidebar-card {
+      background: var(--white); border-radius: 14px; padding: 24px 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.06); margin-bottom: 24px;
+    }
+    .sidebar-card h4 { font-size: .9rem; font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+    .cat-list { list-style: none; }
+    .cat-list li {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0; border-bottom: 1px solid var(--light-gray);
+      font-size: .84rem; cursor: pointer;
+    }
+    .cat-list li:last-child { border: none; }
+    .cat-list li:hover { color: var(--navy); font-weight: 600; }
+    .cat-count {
+      background: var(--light-gray); color: var(--navy);
+      font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 12px;
+    }
+ 
+    /* ── CONTACT ── */
+    #contact { padding-top: 70px; }
+    .contact-hero {
+      background: var(--navy); padding: 80px 10%; color: var(--white);
+    }
+    .contact-hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 12px; }
+    .contact-hero h1 span { color: var(--gold); }
+    .contact-hero p { font-size: 1rem; opacity: .85; max-width: 480px; }
+ 
+    .contact-body { padding: 70px 8%; }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; }
+ 
+    .contact-info h2 { font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: 24px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 28px; }
+    .contact-item-icon {
+      width: 48px; height: 48px; border-radius: 12px; background: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 1.2rem;
+    }
+    .contact-item-text h4 { font-size: .9rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .contact-item-text p { font-size: .84rem; color: var(--gray); }
+ 
+    .contact-form { background: var(--white); border-radius: 20px; padding: 40px 36px; box-shadow: 0 6px 30px rgba(0,0,0,.07); }
+    .contact-form h2 { font-size: 1.3rem; font-weight: 800; color: var(--navy); margin-bottom: 24px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 12px 16px;
+      border: 2px solid #e5e7eb; border-radius: 8px;
+      font-family: 'Poppins', sans-serif; font-size: .88rem;
+      outline: none; transition: border-color .2s;
+      background: var(--cream);
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--navy);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-success {
+      display: none; background: #d1fae5; color: #065f46;
+      border-radius: 8px; padding: 14px 18px; font-size: .88rem;
+      font-weight: 600; margin-top: 16px;
+    }
+ 
+    /* ── PLANNER TOOL ── */
+    #planner { padding-top: 70px; }
+    .planner-hero {
+      background: linear-gradient(135deg, #0f1d5c, var(--navy));
+      padding: 70px 10%; color: var(--white);
+    }
+    .planner-hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 10px; }
+    .planner-hero h1 span { color: var(--gold); }
+    .planner-hero p { font-size: .95rem; opacity: .85; max-width: 500px; }
+ 
+    .planner-body { padding: 60px 5%; }
+    .planner-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 32px; }
+ 
+    .planner-sidebar { background: var(--white); border-radius: 16px; padding: 28px 24px; box-shadow: 0 4px 20px rgba(0,0,0,.06); height: fit-content; }
+    .planner-sidebar h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 20px; }
+ 
+    .add-task-form .form-group label { font-size: .8rem; }
+    .planner-main { display: flex; flex-direction: column; gap: 24px; }
+ 
+    .day-column {
+      background: var(--white); border-radius: 14px;
+      padding: 20px; box-shadow: 0 4px 16px rgba(0,0,0,.05);
+    }
+    .day-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px;
+    }
+    .day-name { font-size: .9rem; font-weight: 700; color: var(--navy); }
+    .day-date { font-size: .75rem; color: var(--gray); }
+    .task-list { display: flex; flex-direction: column; gap: 8px; min-height: 40px; }
+    .task-item {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--cream); border-radius: 8px; padding: 10px 14px;
+      font-size: .84rem; color: var(--black); cursor: default;
+    }
+    .task-item.done { opacity: .5; text-decoration: line-through; }
+    .task-check {
+      width: 18px; height: 18px; border-radius: 4px;
+      border: 2px solid var(--navy); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: .65rem; color: var(--white);
+      transition: background .15s;
+    }
+    .task-item.done .task-check { background: var(--navy); }
+    .task-subj {
+      font-size: .7rem; font-weight: 600; padding: 1px 8px; border-radius: 10px;
+      background: var(--navy); color: var(--white); margin-left: auto; white-space: nowrap;
+    }
+    .task-del {
+      background: none; border: none; cursor: pointer;
+      color: #ccc; font-size: .9rem; transition: color .15s;
+    }
+    .task-del:hover { color: #ef4444; }
+ 
+    .progress-overview {
+      background: var(--navy); border-radius: 16px;
+      padding: 24px 28px; color: var(--white);
+      display: flex; gap: 32px; align-items: center; flex-wrap: wrap;
+    }
+    .progress-stat { text-align: center; }
+    .progress-stat .num { font-size: 2rem; font-weight: 800; color: var(--gold); }
+    .progress-stat .lbl { font-size: .78rem; opacity: .75; }
+ 
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black); color: var(--white);
+      padding: 60px 8% 28px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    .footer-brand p { font-size: .84rem; opacity: .65; line-height: 1.7; margin: 14px 0 20px; max-width: 240px; }
+    .footer-col h4 { font-size: .88rem; font-weight: 700; color: var(--gold); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { color: rgba(255,255,255,.65); font-size: .84rem; text-decoration: none; cursor: pointer; transition: color .2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .78rem; color: rgba(255,255,255,.45);
+    }
+ 
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,.5); align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white); border-radius: 20px;
+      padding: 40px; max-width: 520px; width: 90%;
+      position: relative; max-height: 90vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 20px;
+      background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--gray);
+    }
+    .modal h2 { font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    .modal p { font-size: .88rem; color: var(--gray); line-height: 1.65; margin-bottom: 14px; }
+ 
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-grid.reverse { direction: ltr; }
+      .blog-layout { grid-template-columns: 1fr; }
+      .blog-card { flex-direction: column; }
+      .blog-card-img { width: 100%; height: 140px; }
+      .contact-layout { grid-template-columns: 1fr; }
+      .planner-layout { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+ 
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      nav .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 70px; left: 0; right: 0;
+        background: var(--white); padding: 20px; gap: 16px;
+        box-shadow: 0 8px 20px rgba(0,0,0,.1);
+      }
+      .dropdown-menu { position: static; box-shadow: none; padding-left: 16px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+ 
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      animation: fadeIn .55s ease forwards;
+    }
+    @keyframes fadeIn { to { opacity: 1; transform: none; } }
+    .fade-in:nth-child(1) { animation-delay: .05s; }
+    .fade-in:nth-child(2) { animation-delay: .12s; }
+    .fade-in:nth-child(3) { animation-delay: .19s; }
+    .fade-in:nth-child(4) { animation-delay: .26s; }
+    .fade-in:nth-child(5) { animation-delay: .33s; }
+  </style>
+</head>
+<body>
+ 
+<!-- ═══════ NAV ═══════ -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="nav-logo-icon">
+      <svg width="38" height="38" viewBox="0 0 38 38" fill="none">
+        <rect width="38" height="38" rx="10" fill="#1a2f7a"/>
+        <path d="M10 28 Q10 20 19 20 Q28 20 28 28" stroke="#f5c518" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="17" y="8" width="4" height="14" rx="2" fill="#f5c518"/>
+        <circle cx="19" cy="7" r="2.5" fill="#f5c518"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">THE STUDY LAB</span>
+  </a>
+ 
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('about')">About Us</a></li>
+    <li class="dropdown">
+      <a href="#" onclick="showPage('resources')">Resources ▾</a>
+      <div class="dropdown-menu">
+        <a href="#" onclick="showPage('resources'); switchTab('notes')">📄 Notes</a>
+        <a href="#" onclick="showPage('resources'); switchTab('planners')">📅 Planners</a>
+        <a href="#" onclick="showPage('study-tips')">💡 Study Tips</a>
+      </div>
+    </li>
+    <li><a href="#" onclick="showPage('blog')">Blog</a></li>
+    <li><a href="#" onclick="showPage('planner')">📋 Planner Tool</a></li>
+    <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
+  </ul>
+ 
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+ 
+<!-- ═══════ HOME ═══════ -->
+<div id="home" class="page active">
+  <section class="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Your Academic Companion</div>
+      <h1>Your <span>Path</span><br>to Success<br>Starts Here.</h1>
+      <p>Study smarter with curated notes, planners, productivity tools, and study tips — all tailored for students like you.</p>
+      <a href="#" class="btn-primary" onclick="showPage('resources')">Get Started →</a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card" style="position:relative;">
+        <div class="hero-card-tag">📊 Your Progress</div>
+        <h3>This Week's Goals</h3>
+        <div class="progress-row">
+          <div class="progress-label"><span>Math Review</span><span>80%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>Science Notes</span><span>55%</span></div>
+          <div class="progress-bar"><div class="progress-fill gold" style="width:55%"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>English Essay</span><span>90%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+        </div>
+        <div class="hero-badge"><span>🔥 3-Day Streak!</span></div>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="featured">
+    <div class="section-label">Featured Resources</div>
+    <div class="section-title">Everything You Need to Excel</div>
+    <div class="section-sub">From lecture notes to printable planners — free resources designed for students by students.</div>
+    <div class="cards-grid">
+      <div class="card fade-in">
+        <div class="card-icon navy">📄</div>
+        <h3>Academic Notes</h3>
+        <p>Comprehensive, well-organized lecture notes across all major subjects — ready to download and review anytime.</p>
+        <a href="#" class="card-link" onclick="showPage('resources'); switchTab('notes')">Browse Notes →</a>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon gold">📅</div>
+        <h3>Study Planners</h3>
+        <p>Printable weekly and monthly planners to organize your schedule and stay on top of deadlines.</p>
+        <a href="#" class="card-link" onclick="showPage('resources'); switchTab('planners')">Get Planners →</a>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon navy">💡</div>
+        <h3>Study Tips</h3>
+        <p>Science-backed productivity strategies and learning techniques to boost retention and focus.</p>
+        <a href="#" class="card-link" onclick="showPage('study-tips')">Read Tips →</a>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon gold">📋</div>
+        <h3>Planner Tool</h3>
+        <p>Our interactive planner helps you set goals, build study schedules, and track your daily progress.</p>
+        <a href="#" class="card-link" onclick="showPage('planner')">Open Planner →</a>
+      </div>
+    </div>
+  </section>
+ 
+  <section style="background:var(--navy);padding:80px 8%;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:40px;text-align:center;">
+    <div>
+      <div style="font-size:2.4rem;font-weight:800;color:var(--gold)">500+</div>
+      <div style="font-size:.88rem;color:rgba(255,255,255,.7);margin-top:4px">Free Resources</div>
+    </div>
+    <div>
+      <div style="font-size:2.4rem;font-weight:800;color:var(--gold)">10k+</div>
+      <div style="font-size:.88rem;color:rgba(255,255,255,.7);margin-top:4px">Students Helped</div>
+    </div>
+    <div>
+      <div style="font-size:2.4rem;font-weight:800;color:var(--gold)">50+</div>
+      <div style="font-size:.88rem;color:rgba(255,255,255,.7);margin-top:4px">Educator Partners</div>
+    </div>
+    <div>
+      <div style="font-size:2.4rem;font-weight:800;color:var(--gold)">100%</div>
+      <div style="font-size:.88rem;color:rgba(255,255,255,.7);margin-top:4px">Free to Use</div>
+    </div>
+  </section>
+ 
+  <section style="padding:80px 8%;background:var(--white);">
+    <div class="section-label">Latest From the Blog</div>
+    <div class="section-title">Learn Something New Today</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;margin-top:40px;">
+      <div class="card fade-in" style="background:var(--white);border:1px solid var(--light-gray);">
+        <div style="font-size:2rem;margin-bottom:12px;">📚</div>
+        <div style="font-size:.72rem;color:var(--gold);font-weight:700;text-transform:uppercase;margin-bottom:8px;">Study Tips</div>
+        <h3 style="font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:8px;">The Pomodoro Technique: Study in Bursts</h3>
+        <p style="font-size:.83rem;color:var(--gray);margin-bottom:14px;">Learn how 25-minute focused sessions can double your productivity.</p>
+        <button class="read-more" onclick="openModal('blog1')">Read More →</button>
+      </div>
+      <div class="card fade-in" style="background:var(--white);border:1px solid var(--light-gray);">
+        <div style="font-size:2rem;margin-bottom:12px;">🧠</div>
+        <div style="font-size:.72rem;color:var(--gold);font-weight:700;text-transform:uppercase;margin-bottom:8px;">Productivity</div>
+        <h3 style="font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:8px;">How Active Recall Beats Re-Reading</h3>
+        <p style="font-size:.83rem;color:var(--gray);margin-bottom:14px;">Science says testing yourself works better than reading your notes again.</p>
+        <button class="read-more" onclick="openModal('blog2')">Read More →</button>
+      </div>
+      <div class="card fade-in" style="background:var(--white);border:1px solid var(--light-gray);">
+        <div style="font-size:2rem;margin-bottom:12px;">📝</div>
+        <div style="font-size:.72rem;color:var(--gold);font-weight:700;text-transform:uppercase;margin-bottom:8px;">Organization</div>
+        <h3 style="font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:8px;">Building the Perfect Study Planner</h3>
+        <p style="font-size:.83rem;color:var(--gray);margin-bottom:14px;">Step-by-step guide to creating a schedule that actually works for your lifestyle.</p>
+        <button class="read-more" onclick="openModal('blog3')">Read More →</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="#" class="btn-primary" onclick="showPage('blog')">View All Articles</a>
+    </div>
+  </section>
+</div>
+ 
+<!-- ═══════ ABOUT ═══════ -->
+<div id="about" class="page">
+  <div class="about-hero">
+    <div style="position:relative;z-index:2;">
+      <div style="font-size:.78rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">About Us</div>
+      <h1>We're on a Mission to Make<br><span>Learning Accessible</span></h1>
+      <p>The Study Lab was built by students, for students — because we believe quality academic resources should be free and available to everyone.</p>
+    </div>
+  </div>
+ 
+  <div class="about-body">
+    <div class="about-grid">
+      <div class="about-img-placeholder">📖</div>
+      <div class="about-text">
+        <h2>Our Story</h2>
+        <p>The Study Lab began as a simple idea: a place where students could find everything they need in one spot. No paywalls. No complicated sign-ups. Just good, honest academic help.</p>
+        <p>Founded in 2026 by Eliesse Margaux Pacaña, The Study Lab grew from a personal frustration with scattered, expensive study resources into a platform trusted by thousands of students across different schools and universities.</p>
+        <p>We partner with educators and academic professionals to ensure our content is accurate, relevant, and genuinely helpful for your learning journey.</p>
+      </div>
+    </div>
+ 
+    <div class="about-grid reverse">
+      <div class="about-img-placeholder">🎯</div>
+      <div class="about-text">
+        <h2>Our Goal</h2>
+        <p>We aim to launch a fully functional, feature-rich website where students — from high school to college, and those reviewing for board exams — can access everything they need.</p>
+        <p>Our vision is to partner with more educators, expand our resource library, and introduce personalized learning paths so every student gets content tailored to their unique needs.</p>
+        <a href="#" class="btn-primary" onclick="showPage('resources')" style="display:inline-block;margin-top:16px;">Explore Resources</a>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="motto-section">
+    <div class="section-label" style="color:var(--gold);">Our Motto</div>
+    <h2>What Drives Us Every Day</h2>
+    <div class="motto-quote">"Study Smarter, Not Harder."</div>
+    <p>We believe the right tools and the right mindset can help any student achieve their academic goals — no matter where they start.</p>
+  </div>
+ 
+  <div class="team-section">
+    <div style="text-align:center;margin-bottom:12px;"><div class="section-label">Our Team</div></div>
+    <div style="text-align:center;"><div class="section-title">The People Behind The Study Lab</div></div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">E</div>
+        <h4>Eliesse Margaux Pacaña</h4>
+        <span>Founder & Lead</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:var(--gold);color:var(--navy);">A</div>
+        <h4>Academic Advisor</h4>
+        <span>Content & Curriculum</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">D</div>
+        <h4>Design Team</h4>
+        <span>UI/UX & Branding</span>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar" style="background:var(--gold);color:var(--navy);">P</div>
+        <h4>Partner Educators</h4>
+        <span>Content Contributors</span>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════ RESOURCES ═══════ -->
+<div id="resources" class="page">
+  <div class="resources-hero">
+    <div style="position:relative;z-index:2;">
+      <div style="font-size:.78rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Resources</div>
+      <h1>Free <span>Study Materials</span><br>for Every Student</h1>
+      <p>Download notes, planners, and review guides — all vetted by educators and free to use.</p>
+    </div>
+  </div>
+ 
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('notes')" id="tab-notes">📄 Notes</button>
+    <button class="tab-btn" onclick="switchTab('planners')" id="tab-planners">📅 Planners</button>
+    <button class="tab-btn" onclick="switchTab('guides')" id="tab-guides">📘 Review Guides</button>
+  </div>
+ 
+  <div id="content-notes" class="tab-content active">
+    <div class="section-label">Notes</div>
+    <div class="section-title" style="margin-bottom:32px;">Academic Lecture Notes</div>
+    <div class="resource-grid">
+      <div class="resource-card">
+        <div class="resource-card-top"><div><div class="resource-type">Mathematics</div><div style="color:white;font-size:1rem;font-weight:700;margin-top:4px;">Calculus Basics</div></div><div class="resource-icon">📐</div></div>
+        <div class="resource-card-body"><p>Derivatives, integrals, and limits explained simply with worked examples.</p><div class="resource-card-footer"><span class="resource-tag">SHS / College</span><button class="dl-btn">Download</button></div></div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-card-top gold"><div><div class="resource-type" style="color:rgba(26,47,122,.7)">Science</div><div style="color:var(--navy);font-size:1rem;font-weight:700;margin-top:4px;">Biology: Cells</div></div><div class="resource-icon">🧬</div></div>
+        <div class="resource-card-body"><p>Cell structure, functions, and processes — complete with diagrams.</p><div class="resource-card-footer"><span class="resource-tag">SHS / College</span><button class="dl-btn">Download</button></div></div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-card-top"><div><div class="resource-type">History</div><div style="color:white;font-size:1rem;font-weight:700;margin-top:4px;">Philippine History</div></div><div class="resource-icon">🏛️</div></div>
+        <div class="resource-card-body"><p>Timeline and key events from pre-colonial to modern Philippines.</p><div class="resource-card-footer"><span class="resource-tag">SHS</span><button class="dl-btn">Download</button></div></div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-card-top gold"><div><div class="resource-type" style="color:rgba(26,47,122,.7)">English</div><div style="color:var(--navy);font-size:1rem;font-weight:700;margin-top:4px;">Essay Writing Guide</div></div><div class="resource-icon">✍️</div></div>
+        <div class="resource-card-body"><p>Structure, thesis writing, and argument development for academic essays.</p><div class="resource-card-footer"><span class="resource-tag">All Levels</span><button class="dl-btn">Download</button></div></div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-card-top"><div><div class="resource-type">Chemistry</div><div style="color:white;font-size:1rem;font-weight:700;margin-top:4px;">Periodic Table Notes</div></div><div class="resource-icon">⚗️</div></div>
+        <div class="resource-card-body"><p>Element properties, groups, and trends in the periodic table explained clearly.</p><div class="resource-card-footer"><span class="resource-tag">SHS / College</span><button class="dl-btn">Download</button></div></div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-card-top gold"><div><div class="resource-type" style="color:rgba(26,47,122,.7)">Economics</div><div style="color:var(--navy);font-size:1rem;font-weight:700;margin-top:4px;">Macro & Micro Econ</div></div><div class="resource-icon">📊</div></div>
+        <div class="resource-card-body"><p>Supply, demand, market structures, and macroeconomic indicators summarized.</p><div class="resource-card-footer"><span class="resource-tag">College</span><button class="dl-btn">Download</button></div></div>
+      </div>
+    </div>
+  </div>
+ 
+  <div id="content-planners" class="tab-content">
+    <div class="section-label">Planners</div>
+    <div class="section-title" style="margin-bottom:32px;">Printable Study Planners</div>
+    <div class="resource-grid">
+      <div class="resource-card">
+        <div class="resource-card-top"><div><div class="resource-type">Planner</div><div style="color:white;font-size:1rem;font-weight:700;margin-top:4px;">Weekly Study Planner</div></div><div class="resource-icon">📅</div></div>
+        <div class="resource-card-body"><p>Plan your entire week with subject slots, goals, and priority flags. Print-ready A4.</p><div class="resource-card-footer"><span class="resource-tag">Printable</span><button class="dl-btn">Download</button></div></div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-card-top gold"><div><div class="resource-type" style="color:rgba(26,47,122,.7)">Planner</div><div style="color:var(--navy);font-size:1rem;font-weight:700;margin-top:4px;">Monthly Overview</div></div><div class="resource-icon">🗓️</div></div>
+        <div class="resource-card-body"><p>See your whole month at a glance. Mark exams, deadlines, and events in one place.</p><div class="resource-card-footer"><span class="resource-tag">Printable</span><button class="dl-btn">Download</button></div></div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-card-top"><div><div class="resource-type">Planner</div><div style="color:white;font-size:1rem;font-weight:700;margin-top:4px;">Exam Countdown Sheet</div></div><div class="resource-icon">⏳</div></div>
+        <div class="resource-card-body"><p>Count down to your exam date with daily study goals and topic checklists.</p><div class="resource-card-footer"><span class="resource-tag">Printable</span><button class="dl-btn">Download</button></div></div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-card-top gold"><div><div class="resource-type" style="color:rgba(26,47,122,.7)">Planner</div><div style="color:var(--navy);font-size:1rem;font-weight:700;margin-top:4px;">Daily Habit Tracker</div></div><div class="resource-icon">✅</div></div>
+        <div class="resource-card-body"><p>Track study habits, water intake, sleep, and review sessions — 30 days at a time.</p><div class="resource-card-footer"><span class="resource-tag">Printable</span><button class="dl-btn">Download</button></div></div>
+      </div>
+    </div>
+    <div style="margin-top:40px;text-align:center;">
+      <p style="margin-bottom:16px;color:var(--gray);font-size:.9rem;">Want an interactive planner instead?</p>
+      <a href="#" class="btn-primary" onclick="showPage('planner')">Open Planner Tool →</a>
+    </div>
+  </div>
+ 
+  <div id="content-guides" class="tab-content">
+    <div class="section-label">Review Guides</div>
+    <div class="section-title" style="margin-bottom:32px;">Comprehensive Review Materials</div>
+    <div class="resource-grid">
+      <div class="resource-card">
+        <div class="resource-card-top"><div><div class="resource-type">Board Exam</div><div style="color:white;font-size:1rem;font-weight:700;margin-top:4px;">UPCAT Reviewer</div></div><div class="resource-icon">🎓</div></div>
+        <div class="resource-card-body"><p>Language proficiency, reading comprehension, mathematics, and science — all in one.</p><div class="resource-card-footer"><span class="resource-tag">College Entrance</span><button class="dl-btn">Download</button></div></div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-card-top gold"><div><div class="resource-type" style="color:rgba(26,47,122,.7)">Board Exam</div><div style="color:var(--navy);font-size:1rem;font-weight:700;margin-top:4px;">Civil Service Reviewer</div></div><div class="resource-icon">📋</div></div>
+        <div class="resource-card-body"><p>Professional and sub-professional levels covered — verbal, numerical, and analytical.</p><div class="resource-card-footer"><span class="resource-tag">Government Exam</span><button class="dl-btn">Download</button></div></div>
+      </div>
+      <div class="resource-card">
+        <div class="resource-card-top"><div><div class="resource-type">Midterm / Finals</div><div style="color:white;font-size:1rem;font-weight:700;margin-top:4px;">General Science Review</div></div><div class="resource-icon">🔬</div></div>
+        <div class="resource-card-body"><p>Physics, chemistry, biology, and earth science condensed for quick review.</p><div class="resource-card-footer"><span class="resource-tag">SHS / College</span><button class="dl-btn">Download</button></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════ STUDY TIPS ═══════ -->
+<div id="study-tips" class="page">
+  <div class="tips-hero">
+    <div class="section-label" style="color:var(--navy);opacity:.7">Study Tips</div>
+    <h1>Study Smarter,<br>Not Harder.</h1>
+    <p>Proven strategies from learning science to help you retain more, stress less, and ace your exams.</p>
+  </div>
+  <div class="tips-body">
+    <div class="tips-categories">
+      <button class="cat-btn active" onclick="filterTips('all', this)">All Tips</button>
+      <button class="cat-btn" onclick="filterTips('memory', this)">Memory</button>
+      <button class="cat-btn" onclick="filterTips('focus', this)">Focus</button>
+      <button class="cat-btn" onclick="filterTips('planning', this)">Planning</button>
+      <button class="cat-btn" onclick="filterTips('exam', this)">Exam Prep</button>
+    </div>
+    <div class="tips-grid" id="tipsGrid">
+      <div class="tip-card" data-cat="focus">
+        <div class="tip-number">💡 Tip 01 · Focus</div>
+        <h3>The Pomodoro Technique</h3>
+        <p>Study for 25 minutes, then take a 5-minute break. After 4 cycles, take a longer 15-30 minute break. This prevents burnout and keeps your brain fresh throughout the session.</p>
+      </div>
+      <div class="tip-card" data-cat="memory">
+        <div class="tip-number">💡 Tip 02 · Memory</div>
+        <h3>Active Recall Over Re-reading</h3>
+        <p>Instead of reading your notes again, close them and try to recall the information. Testing yourself — even if you get it wrong — strengthens memory far more than passive review.</p>
+      </div>
+      <div class="tip-card" data-cat="memory">
+        <div class="tip-number">💡 Tip 03 · Memory</div>
+        <h3>Spaced Repetition</h3>
+        <p>Review material at increasing intervals: review after 1 day, then 3 days, then 1 week. This exploits the spacing effect and dramatically improves long-term retention.</p>
+      </div>
+      <div class="tip-card" data-cat="planning">
+        <div class="tip-number">💡 Tip 04 · Planning</div>
+        <h3>Build a Weekly Study Schedule</h3>
+        <p>Map out specific time blocks for each subject. Treat your study schedule like a class — non-negotiable and consistent. Download our weekly planner to get started.</p>
+      </div>
+      <div class="tip-card" data-cat="focus">
+        <div class="tip-number">💡 Tip 05 · Focus</div>
+        <h3>Eliminate Digital Distractions</h3>
+        <p>Put your phone on "Do Not Disturb" and use browser extensions to block social media during study sessions. Even a brief notification can break your concentration for up to 23 minutes.</p>
+      </div>
+      <div class="tip-card" data-cat="exam">
+        <div class="tip-number">💡 Tip 06 · Exam Prep</div>
+        <h3>Practice with Past Exams</h3>
+        <p>Solving old exam papers under timed conditions is the single best way to prepare. It reveals gaps in your knowledge and helps you get comfortable with the exam format and pacing.</p>
+      </div>
+      <div class="tip-card" data-cat="memory">
+        <div class="tip-number">💡 Tip 07 · Memory</div>
+        <h3>Teach What You've Learned</h3>
+        <p>Explain concepts to a friend, or even just out loud to yourself. The Feynman Technique — explaining a topic in simple terms — reveals exactly what you don't yet understand.</p>
+      </div>
+      <div class="tip-card" data-cat="exam">
+        <div class="tip-number">💡 Tip 08 · Exam Prep</div>
+        <h3>Don't Cram the Night Before</h3>
+        <p>Light review is fine, but all-night cramming disrupts sleep — and sleep is critical for memory consolidation. A well-rested brain on exam day outperforms an exhausted one every time.</p>
+      </div>
+      <div class="tip-card" data-cat="planning">
+        <div class="tip-number">💡 Tip 09 · Planning</div>
+        <h3>Use the 2-Minute Rule</h3>
+        <p>If a task takes less than 2 minutes — do it immediately. Answering a quick email, writing a note, or reviewing a flashcard is better done now than added to a growing to-do list.</p>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════ BLOG ═══════ -->
+<div id="blog" class="page">
+  <div class="blog-hero">
+    <div class="section-label">Blog</div>
+    <h1>The Study Lab Blog</h1>
+    <p>Articles on productivity, study strategies, academic life, and everything in between.</p>
+    <div class="blog-search">
+      <input type="text" id="blogSearch" placeholder="Search articles..." oninput="filterBlog(this.value)"/>
+      <button>Search</button>
+    </div>
+  </div>
+ 
+  <div class="blog-body">
+    <div class="blog-layout">
+      <div class="blog-list" id="blogList">
+        <div class="blog-card" data-tags="study tips focus">
+          <div class="blog-card-img">🍅</div>
+          <div class="blog-card-body">
+            <div class="blog-meta"><span class="blog-tag">Study Tips</span><span>May 2, 2026</span></div>
+            <h3>The Pomodoro Technique: Study in Bursts</h3>
+            <p>Learn how 25-minute focused sessions separated by short breaks can dramatically boost your productivity and reduce mental fatigue throughout your study day.</p>
+            <button class="read-more" onclick="openModal('blog1')">Read More →</button>
+          </div>
+        </div>
+        <div class="blog-card" data-tags="memory productivity">
+          <div class="blog-card-img" style="background:var(--gold);">🧠</div>
+          <div class="blog-card-body">
+            <div class="blog-meta"><span class="blog-tag">Productivity</span><span>Apr 28, 2026</span></div>
+            <h3>How Active Recall Beats Re-reading Every Time</h3>
+            <p>Research consistently shows that testing yourself is far more effective than passively reviewing material. Here's the science behind it and how to apply it today.</p>
+            <button class="read-more" onclick="openModal('blog2')">Read More →</button>
+          </div>
+        </div>
+        <div class="blog-card" data-tags="planning organization">
+          <div class="blog-card-img">📝</div>
+          <div class="blog-card-body">
+            <div class="blog-meta"><span class="blog-tag">Organization</span><span>Apr 20, 2026</span></div>
+            <h3>Building the Perfect Study Planner</h3>
+            <p>A step-by-step guide to building a weekly study schedule that actually fits your life — including how to handle unexpected events without derailing your goals.</p>
+            <button class="read-more" onclick="openModal('blog3')">Read More →</button>
+          </div>
+        </div>
+        <div class="blog-card" data-tags="exam board review">
+          <div class="blog-card-img" style="background:var(--gold);">🎓</div>
+          <div class="blog-card-body">
+            <div class="blog-meta"><span class="blog-tag">Exam Prep</span><span>Apr 14, 2026</span></div>
+            <h3>5 Mistakes to Avoid Before a Big Exam</h3>
+            <p>From cramming the night before to skipping breakfast — these common mistakes can tank your performance. Here's what to do instead.</p>
+            <button class="read-more" onclick="openModal('blog4')">Read More →</button>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="blog-sidebar">
+        <div class="sidebar-card">
+          <h4>Categories</h4>
+          <ul class="cat-list">
+            <li><span>Study Tips</span><span class="cat-count">12</span></li>
+            <li><span>Productivity</span><span class="cat-count">8</span></li>
+            <li><span>Organization</span><span class="cat-count">6</span></li>
+            <li><span>Exam Prep</span><span class="cat-count">9</span></li>
+            <li><span>Student Life</span><span class="cat-count">4</span></li>
+          </ul>
+        </div>
+        <div class="sidebar-card">
+          <h4>Free Resources</h4>
+          <p style="font-size:.84rem;color:var(--gray);margin-bottom:14px;">Get our free printable planner and start organizing your week today.</p>
+          <a href="#" class="btn-primary" style="font-size:.82rem;padding:10px 18px;" onclick="showPage('resources'); switchTab('planners')">Get Free Planner →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════ PLANNER TOOL ═══════ -->
+<div id="planner" class="page">
+  <div class="planner-hero">
+    <div class="section-label" style="color:var(--gold)">Interactive Tool</div>
+    <h1>Your <span>Study Planner</span></h1>
+    <p>Set goals, schedule tasks, and track your weekly progress — all in one place.</p>
+  </div>
+ 
+  <div class="planner-body">
+    <div class="progress-overview" style="margin-bottom:32px;">
+      <div class="progress-stat"><div class="num" id="totalTasks">0</div><div class="lbl">Total Tasks</div></div>
+      <div class="progress-stat"><div class="num" id="doneTasks">0</div><div class="lbl">Completed</div></div>
+      <div class="progress-stat"><div class="num" id="pendingTasks">0</div><div class="lbl">Pending</div></div>
+      <div style="flex:1;min-width:160px;">
+        <div style="font-size:.78rem;color:rgba(255,255,255,.75);margin-bottom:8px;">Weekly Progress</div>
+        <div class="progress-bar" style="height:10px;background:rgba(255,255,255,.2);">
+          <div class="progress-fill gold" id="weekProgress" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="planner-layout">
+      <div class="planner-sidebar">
+        <h3>➕ Add a Task</h3>
+        <div class="add-task-form">
+          <div class="form-group">
+            <label>Task Name</label>
+            <input type="text" id="taskName" placeholder="e.g. Review Chapter 3"/>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" id="taskSubj" placeholder="e.g. Math"/>
+          </div>
+          <div class="form-group">
+            <label>Day</label>
+            <select id="taskDay">
+              <option value="mon">Monday</option>
+              <option value="tue">Tuesday</option>
+              <option value="wed">Wednesday</option>
+              <option value="thu">Thursday</option>
+              <option value="fri">Friday</option>
+              <option value="sat">Saturday</option>
+              <option value="sun">Sunday</option>
+            </select>
+          </div>
+          <button class="btn-primary" style="width:100%;" onclick="addTask()">Add Task</button>
+        </div>
+      </div>
+ 
+      <div class="planner-main" id="plannerMain">
+        <!-- Days injected by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════ CONTACT ═══════ -->
+<div id="contact" class="page">
+  <div class="contact-hero">
+    <div class="section-label" style="color:var(--gold)">Contact Us</div>
+    <h1>Get in <span>Touch</span></h1>
+    <p>Have a question, suggestion, or want to collaborate? We'd love to hear from you!</p>
+  </div>
+ 
+  <div class="contact-body">
+    <div class="contact-layout">
+      <div class="contact-info">
+        <h2>Let's Talk</h2>
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div class="contact-item-text"><h4>Email</h4><p>hello@thestudylab.com</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📱</div>
+          <div class="contact-item-text"><h4>Social Media</h4><p>@thestudylab on all platforms</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🤝</div>
+          <div class="contact-item-text"><h4>Partnerships</h4><p>educators@thestudylab.com</p></div>
+        </div>
+        <div style="margin-top:32px;background:var(--cream);border-radius:14px;padding:24px;">
+          <h4 style="font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:10px;">Are you an educator?</h4>
+          <p style="font-size:.84rem;color:var(--gray);line-height:1.6;">We partner with teachers and professors to improve our content. Reach out to join our network!</p>
+        </div>
+      </div>
+ 
+      <div class="contact-form">
+        <h2>Send Us a Message</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" placeholder="Your name"/>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select>
+            <option>General Inquiry</option>
+            <option>Partnership / Collaboration</option>
+            <option>Content Suggestion</option>
+            <option>Report an Issue</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Write your message here..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="submitForm()">Send Message</button>
+        <div class="form-success" id="formSuccess">✅ Message sent! We'll get back to you soon.</div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="font-size:1.1rem;font-weight:800;color:var(--white);">THE STUDY LAB</div>
+      <p>An online platform providing free study materials, tools, and curated content for students everywhere.</p>
+      <div style="display:flex;gap:12px;">
+        <div style="width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;">📘</div>
+        <div style="width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;">📸</div>
+        <div style="width:36px;height:36px;background:rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1rem;">🐦</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a onclick="showPage('home')">Home</a></li>
+        <li><a onclick="showPage('about')">About Us</a></li>
+        <li><a onclick="showPage('blog')">Blog</a></li>
+        <li><a onclick="showPage('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a onclick="showPage('resources');switchTab('notes')">Notes</a></li>
+        <li><a onclick="showPage('resources');switchTab('planners')">Planners</a></li>
+        <li><a onclick="showPage('resources');switchTab('guides')">Review Guides</a></li>
+        <li><a onclick="showPage('study-tips')">Study Tips</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <ul>
+        <li><a onclick="showPage('planner')">Planner Tool</a></li>
+        <li><a onclick="showPage('contact')">Partner With Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 The Study Lab · Presented by Eliesse Margaux Pacaña
+    Created by Jake Kaizer Lemoran Lallen</span>
+    <span>Made with 💛 for students</span>
+  </div>
+</footer>
+ 
+<!-- ═══════ MODALS ═══════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+ 
+<script>
+  /* ─── PAGE ROUTING ─── */
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) { target.classList.add('active'); window.scrollTo(0, 0); }
+    document.getElementById('navLinks').classList.remove('open');
+    if (id === 'planner') renderPlanner();
+  }
+ 
+  /* ─── HAMBURGER ─── */
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+ 
+  /* ─── TABS (Resources) ─── */
+  function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    const btn = document.getElementById('tab-' + name);
+    const content = document.getElementById('content-' + name);
+    if (btn) btn.classList.add('active');
+    if (content) content.classList.add('active');
+  }
+ 
+  /* ─── STUDY TIPS FILTER ─── */
+  function filterTips(cat, btn) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tip-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+    });
+  }
+ 
+  /* ─── BLOG SEARCH ─── */
+  function filterBlog(q) {
+    const lower = q.toLowerCase();
+    document.querySelectorAll('.blog-card').forEach(card => {
+      const text = card.innerText.toLowerCase();
+      card.style.display = text.includes(lower) ? 'flex' : 'none';
+    });
+  }
+ 
+  /* ─── PLANNER TOOL ─── */
+  const DAYS = [
+    {id:'mon',name:'Monday'},
+    {id:'tue',name:'Tuesday'},
+    {id:'wed',name:'Wednesday'},
+    {id:'thu',name:'Thursday'},
+    {id:'fri',name:'Friday'},
+    {id:'sat',name:'Saturday'},
+    {id:'sun',name:'Sunday'}
+  ];
+ 
+  let tasks = {};
+  DAYS.forEach(d => tasks[d.id] = []);
+ 
+  function renderPlanner() {
+    const main = document.getElementById('plannerMain');
+    main.innerHTML = '';
+    DAYS.forEach(day => {
+      const dayTasks = tasks[day.id];
+      main.innerHTML += `
+        <div class="day-column">
+          <div class="day-header">
+            <span class="day-name">${day.name}</span>
+            <span class="day-date">${dayTasks.length} task${dayTasks.length !== 1 ? 's' : ''}</span>
+          </div>
+          <div class="task-list" id="list-${day.id}">
+            ${dayTasks.length === 0 ? '<div style="color:#ccc;font-size:.8rem;padding:8px;">No tasks yet</div>' : ''}
+            ${dayTasks.map((t,i) => `
+              <div class="task-item ${t.done ? 'done' : ''}" id="task-${day.id}-${i}">
+                <div class="task-check" onclick="toggleTask('${day.id}',${i})">${t.done ? '✓' : ''}</div>
+                <span style="flex:1">${t.name}</span>
+                <span class="task-subj">${t.subject}</span>
+                <button class="task-del" onclick="deleteTask('${day.id}',${i})">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    });
+    updateStats();
+  }
+ 
+  function addTask() {
+    const name = document.getElementById('taskName').value.trim();
+    const subj = document.getElementById('taskSubj').value.trim() || 'General';
+    const day  = document.getElementById('taskDay').value;
+    if (!name) { alert('Please enter a task name.'); return; }
+    tasks[day].push({ name, subject: subj, done: false });
+    document.getElementById('taskName').value = '';
+    document.getElementById('taskSubj').value = '';
+    renderPlanner();
+  }
+ 
+  function toggleTask(day, i) {
+    tasks[day][i].done = !tasks[day][i].done;
+    renderPlanner();
+  }
+ 
+  function deleteTask(day, i) {
+    tasks[day].splice(i, 1);
+    renderPlanner();
+  }
+ 
+  function updateStats() {
+    let total = 0, done = 0;
+    DAYS.forEach(d => { total += tasks[d.id].length; done += tasks[d.id].filter(t=>t.done).length; });
+    document.getElementById('totalTasks').textContent = total;
+    document.getElementById('doneTasks').textContent = done;
+    document.getElementById('pendingTasks').textContent = total - done;
+    const pct = total > 0 ? Math.round((done/total)*100) : 0;
+    document.getElementById('weekProgress').style.width = pct + '%';
+  }
+ 
+  /* ─── CONTACT FORM ─── */
+  function submitForm() {
+    document.getElementById('formSuccess').style.display = 'block';
+    setTimeout(() => document.getElementById('formSuccess').style.display = 'none', 4000);
+  }
+ 
+  /* ─── MODALS ─── */
+  const modalData = {
+    blog1: {
+      title: '🍅 The Pomodoro Technique: Study in Bursts',
+      body: `<p>The Pomodoro Technique, developed by Francesco Cirillo in the late 1980s, is one of the most popular time-management methods for students.</p>
+      <p><strong>How it works:</strong></p>
+      <p>1. Choose a task to work on.<br>2. Set a timer for 25 minutes.<br>3. Work with full focus until the timer rings.<br>4. Take a 5-minute break.<br>5. After 4 sessions, take a 15–30 minute break.</p>
+      <p>The short bursts of focused work prevent mental fatigue, while the breaks allow your brain to consolidate what you've learned. Over time, this trains your concentration and makes long study sessions feel much more manageable.</p>`
+    },
+    blog2: {
+      title: '🧠 How Active Recall Beats Re-reading Every Time',
+      body: `<p>Most students default to re-reading their notes. It feels productive — but research shows it's one of the least effective study strategies.</p>
+      <p><strong>Active recall</strong> means actively retrieving information from memory, rather than passively reviewing it. You can practice it by:</p>
+      <p>• Closing your notes and writing down everything you remember<br>• Using flashcards (physical or apps like Anki)<br>• Answering practice questions from memory<br>• Teaching the topic to someone else</p>
+      <p>Multiple studies show students who use active recall score significantly higher on tests than those who re-read. The struggle of trying to remember is actually what builds long-term memory.</p>`
+    },
+    blog3: {
+      title: '📝 Building the Perfect Study Planner',
+      body: `<p>A good study planner isn't about filling every hour — it's about being intentional with the time you have.</p>
+      <p><strong>Step 1:</strong> List all subjects and upcoming deadlines.<br><strong>Step 2:</strong> Identify your most productive hours (morning, afternoon, evening).<br><strong>Step 3:</strong> Assign subjects to time blocks — harder subjects go in your peak hours.<br><strong>Step 4:</strong> Leave buffer time for review and unexpected events.<br><strong>Step 5:</strong> Review and adjust every Sunday for the week ahead.</p>
+      <p>Consistency beats intensity. A modest, consistent schedule outperforms frantic cramming every single time. Download our free weekly planner to get started today!</p>`
+    },
+    blog4: {
+      title: '🎓 5 Mistakes to Avoid Before a Big Exam',
+      body: `<p>Even well-prepared students can hurt their performance with last-minute mistakes. Avoid these common pitfalls:</p>
+      <p><strong>1. Cramming the night before</strong> — Sleep consolidates memory. An all-nighter wipes out days of studying.</p>
+      <p><strong>2. Skipping breakfast</strong> — Your brain needs glucose to function. A light, nutritious breakfast helps concentration.</p>
+      <p><strong>3. Reviewing new material</strong> — The night before an exam is for light review, not learning new topics.</p>
+      <p><strong>4. Not reading the instructions</strong> — Many students lose marks on questions they understood because they didn't read carefully.</p>
+      <p><strong>5. Ignoring time management during the exam</strong> — Spend proportional time on each section. Don't get stuck on one question.</p>`
+    }
+  };
+ 
+  function openModal(id) {
+    const data = modalData[id];
+    if (!data) return;
+    document.getElementById('modalContent').innerHTML = `<h2>${data.title}</h2><br>${data.body}`;
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+ 
+  function closeModal(e) {
+    if (!e || e.target === document.getElementById('modalOverlay')) {
+      document.getElementById('modalOverlay').classList.remove('open');
+    }
+  }
+ 
+  /* ─── INIT ─── */
+  renderPlanner();
+</script>
+</body>
+</html>
